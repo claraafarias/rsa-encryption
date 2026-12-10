@@ -54,14 +54,14 @@ int euclides_quotients(int a, int b, vector<int> &quotients)
     return euclides_quotients(b, a % b, quotients);
 }
 
-void operar_vetor(int i, int n, vector<int> &quotients)
+void vetor(int i, int n, vector<int> &quotients)
 {
     if (i == n)
         return;
     
     quotients[i] = quotients[i] * quotients[i-1] + quotients[i-2];
     
-    operar_vetor(i+1, n, quotients);
+    vetor(i+1, n, quotients);
 }
 
 int find_coefficient(vector<int> &quotients, int e, int phi)
@@ -74,7 +74,7 @@ int find_coefficient(vector<int> &quotients, int e, int phi)
     quotients.insert(quotients.begin(), 1);
     quotients.insert(quotients.begin(), 0);
 
-    operar_vetor(2, quotients.size(), quotients);
+    vetor(2, quotients.size(), quotients);
 
     if (quotients.size() % 2 == 0) quotients[quotients.size()-2] *= -1;
     else quotients[quotients.size()-1] *= -1;
